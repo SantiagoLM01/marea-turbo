@@ -337,7 +337,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 </div>
 <script>
 const script=document.createElement('script');
-script.src=location.protocol==='file:'?'race.js':'race.js?v=aire';
+script.src=location.protocol==='file:'?'race.js':'race.js?v=giro';
 function failed(){document.querySelector('#intro').textContent='No se pudo iniciar el mar en tres dimensiones. Abre Clásico para jugar.'}
 script.onerror=failed;
 if(document.createElement('canvas').getContext('webgl2'))document.body.append(script);else failed();
