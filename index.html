@@ -92,6 +92,8 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 #preview svg{max-height:145px;width:100%}
 @media(min-width:851px){#preview{display:none}}
 .running #vitals>:not(#status),.running #guide button,.running #moves button:not(#left,#right){display:none}
+.finished #controls,.finished #chart,.finished #hud,.finished nav #pause{display:none}
+.finished #signal{top:8%;font-size:clamp(28px,7dvh,60px)}
 #signal{animation:pulse 1s ease-out infinite}
 @keyframes pulse{from{transform:translateX(-50%) scale(1.22)}to{transform:translateX(-50%) scale(1)}}
 @media(pointer:coarse){
@@ -106,6 +108,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  select{font-size:16px;padding:9px 5px;min-height:42px}
  label{min-width:0;letter-spacing:1px}
  nav button,nav a{min-height:44px;display:grid;align-items:center}
+ #back{min-height:44px}
  #chart,#hud{top:calc(56px + env(safe-area-inset-top))}
  #hud{left:max(5px,env(safe-area-inset-left));max-width:calc(68vw - 16px)}
  #chart{right:max(5px,env(safe-area-inset-right))}
@@ -148,6 +151,13 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  main:not(:has(details[open])){
    display:flex;overflow:hidden;padding-bottom:calc(68px + env(safe-area-inset-bottom))
  }
+ @media(pointer:coarse) and (max-width:330px){
+  #vitals{grid-column-end:8;padding:5px 6px;gap:3px}
+  #vitals span,#lungs{font-size:10px}
+  #moves output{grid-column-start:8;font-size:10px;overflow-wrap:anywhere}
+  #moves #left,#moves #right{font-size:13px}
+  #choices select{padding-inline:2px}
+ }
  main:not(:has(details[open])) section{max-height:100%;overflow:auto;touch-action:pan-y;margin:auto}
  #play{
    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));
@@ -177,27 +187,27 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  #chart{width:clamp(88px,28dvh,138px);padding:4px}
  #chart span,#nearby{display:none}
  #controls{
-   --thumb:clamp(90px,22%,146px);
-   --aux:clamp(60px,16%,96px);
+   --thumb:clamp(76px,18%,146px);
+   --aux:clamp(48px,10%,84px);
    --stroke:clamp(56px,17dvh,82px);
    left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));
-   grid-template-columns:var(--thumb) var(--aux) 1fr var(--aux) var(--thumb);
+   grid-template-columns:var(--thumb) repeat(2,var(--aux)) 1fr repeat(2,var(--aux)) var(--thumb);
    grid-template-rows:0 clamp(48px,13dvh,60px) var(--stroke);
    gap:clamp(6px,2dvh,10px)
  }
  .running #controls{grid-template-rows:0 0 var(--stroke)}
  #vitals{position:fixed;left:max(5px,env(safe-area-inset-left));top:calc(72px + env(safe-area-inset-top));width:215px}
- #moves output{grid-area:3/3/4/4;place-self:center;max-width:150px}
+ #moves output{grid-area:3/3/4/6;place-self:center;max-width:150px}
  #moves #left,#moves #inhaleLeft{grid-column:1}
  #moves #brake,#guide button:first-of-type{grid-column:2}
- #guide button:nth-of-type(2){grid-column:3;width:min(100%,96px);justify-self:center}
- #moves #dive,#guide button:last-of-type{grid-column:4}
- #moves #right,#moves #inhaleRight{grid-column:5}
+ #guide button:nth-of-type(2){grid-column:3}
+ #moves #dive,#guide button:last-of-type{grid-column:6}
+ #moves #right,#moves #inhaleRight{grid-column:7}
  #moves #left,#moves #right{font-size:clamp(14px,2.1vw,18px)}
- #moves button,#guide button{font-size:13px}
+ #moves button,#guide button{font-size:clamp(11px,1.7vw,13px)}
  #signal{top:18%}
 }
-@media(orientation:landscape) and (max-height:480px){
+@media(orientation:landscape) and (max-height:480px),(pointer:coarse) and (orientation:landscape) and (max-height:600px){
  main:has(#choices:not([hidden])):not(:has(details[open])){
    height:100dvh;bottom:auto;display:flex;align-items:center;
    padding:calc(52px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))
@@ -215,11 +225,11 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  #choices summary{padding:12px 6px}
  #choices details:not([open]) summary span{display:none}
  #choices summary::first-letter{text-transform:uppercase}
- #challenge{
+ #choices:not(:has(details[open])) #challenge{
    position:fixed;right:max(5vw,env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));
-   padding:6px 9px;background:#032640ed;border-radius:12px;width:min(29vw,146px)
+   display:grid;grid-template-columns:1fr;gap:4px;padding:6px 9px;background:#032640ed;border-radius:12px;width:min(29vw,146px)
  }
- #challenge select{display:block;min-height:36px;font-size:16px;padding:4px}
+ #choices #challenge select{display:block;min-height:36px;height:36px;font-size:16px;padding:4px;margin-top:1px}
  section:has(#choices:not([hidden])):not(:has(details[open])) #showInfo{display:block;min-height:42px;padding:6px}
  #play{
    position:fixed;right:max(5vw,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
@@ -231,12 +241,26 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  #choices .row select{height:34px}
 }
 @media(pointer:coarse) and (orientation:landscape) and (max-height:330px){
- #chart svg{max-height:54px}
+ #chart svg{max-height:clamp(28px,100dvh - 235px,54px)}
+ #chart b{font-size:10px}
  #hud{padding:4px 7px;font-size:10px;line-height:12px}
  #hud progress{height:5px;margin:2px 0}
  #vitals{top:66px;padding:4px 7px}
  #status{min-height:14px}
  #controls{bottom:max(6px,env(safe-area-inset-bottom))}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ section:has(#table:not(:empty)) #back{
+   position:fixed;right:max(5vw,env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom))
+ }
+ section:has(#table:not(:empty)) footer{display:none}
+ #table:not(:empty){columns:2;column-gap:8px;line-height:1.45;font-size:clamp(10px,1.45vw,13px)}
+ #table div{break-inside:avoid}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:320px){
+ section:has(#table:not(:empty)){width:min(61vw,510px);padding:7px}
+ section:has(#table:not(:empty)) :is(#intro,#best){font-size:11px;margin:3px 0}
+ #table:not(:empty){font-size:11px;line-height:1.3}
 }
 @media(prefers-reduced-motion:reduce){#signal{animation:none}}
 </style>
@@ -250,7 +274,10 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 </div>
 <p id="detail"></p>
 <div id="preview"></div>
-<label id="challenge">Dificultad<select id="difficulty"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Experto</option></select></label>
+<div class="row" id="challenge">
+<label>Dificultad<select id="difficulty"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Experto</option></select></label>
+<label>Horario<select id="timeOfDay"><option value="day">Día</option><option value="night">Noche</option></select></label>
+</div>
 <div class="row">
 <label>Duración<select id="scale"><option value="fast">Partida rápida</option><option value="real">Tiempo real</option></select></label>
 <label>Salida<select id="launch"><option value="beach">Playa</option><option value="boat">Bote</option></select></label>
@@ -309,7 +336,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 </div>
 <script>
 const script=document.createElement('script');
-script.src=location.protocol==='file:'?'race.js':'race.js?v=cordillera';
+script.src=location.protocol==='file:'?'race.js':'race.js?v=luna';
 function failed(){document.querySelector('#intro').textContent='No se pudo iniciar el mar en tres dimensiones. Abre Clásico para jugar.'}
 script.onerror=failed;
 if(document.createElement('canvas').getContext('webgl2'))document.body.append(script);else failed();
