@@ -23,6 +23,10 @@ p{font-size:14px;line-height:1.5;margin:10px 0}
 #detail,#best{color:#97e4ed;font-size:13px}
 #play{color:#02213e;background:#edff65;padding:14px 26px;font-size:17px}
 #best{margin-top:9px}
+#showInfo{display:none}
+#raceInfo{width:min(440px,90vw);max-height:80dvh;overflow:auto;touch-action:pan-y;background:#05263b;color:white;border:1px solid #8af7df;border-radius:18px}
+#raceInfo::backdrop{background:#021830bf}
+#raceInfo form{text-align:right}
 footer{margin-top:10px;font-size:11px;color:#bed8e2}
 #chart{top:66px;right:14px;width:clamp(165px,19vw,245px);background:#032438df;border-radius:18px;padding:10px;pointer-events:none;border:1px solid #adffff50;backdrop-filter:blur(12px)}
 #chart span{display:block;text-align:center;font-size:11px;margin-top:4px}
@@ -193,16 +197,33 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  #moves button,#guide button{font-size:13px}
  #signal{top:18%}
 }
-@media(pointer:coarse) and (orientation:landscape) and (min-width:700px) and (max-height:480px){
- main section{width:min(58vw,510px);padding:10px}
- #choices:not(:has(details[open])){
-   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px
+@media(orientation:landscape) and (max-height:480px){
+ main:has(#choices:not([hidden])):not(:has(details[open])){
+   height:100dvh;bottom:auto;display:flex;align-items:center;
+   padding:calc(52px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))
  }
- #choices .row{display:contents}
- #choices details,#detail{grid-column:1/-1;margin:0}
- #detail{order:1}
- #choices select{min-height:40px}
- #choices details{padding:9px}
+ section:has(#choices:not([hidden])):not(:has(details[open])){
+   width:min(61vw,530px);padding:8px 10px;margin:0;border-radius:16px;
+   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;align-items:center
+ }
+ section:has(#choices:not([hidden]))>:is(small,#intro,#best,#table,footer),#detail,#preview{display:none}
+ section:has(#choices:not([hidden])) h1{font-size:22px;margin:0;grid-column:1/-1}
+ #choices:not(:has(details[open])),#choices .row{display:contents}
+ #choices .row label{min-width:0;font-size:10px;letter-spacing:.5px}
+ #choices .row select{display:block;height:clamp(36px,12dvh,46px);min-height:0;padding:4px;font-size:16px;margin-top:2px}
+ #choices details{grid-column:1/3;margin:0;padding:0;font-size:13px}
+ #choices summary{padding:12px 6px}
+ #choices details:not([open]) summary span{display:none}
+ #choices summary::first-letter{text-transform:uppercase}
+ section:has(#choices:not([hidden])):not(:has(details[open])) #showInfo{display:block;min-height:42px;padding:6px}
+ #play{
+   position:fixed;right:max(5vw,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+   padding:12px 18px;font-size:16px;min-height:46px
+ }
+}
+@media(orientation:landscape) and (max-height:285px){
+ section:has(#choices:not([hidden])) h1{display:none}
+ #choices .row select{height:34px}
 }
 @media(pointer:coarse) and (orientation:landscape) and (max-height:330px){
  #chart svg{max-height:54px}
@@ -232,7 +253,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 <label>Oleaje<select id="waves"><option value=".14">Suave</option><option value=".38" selected>Moderado</option><option value=".66">Fuerte</option></select></label>
 <label>Respiración<select id="breathing"><option value="auto">Automática</option><option value="manual">Manual</option></select></label>
 </div>
-<details><summary>Elegir y personalizar personaje</summary>
+<details><summary><span>Elegir y </span>personalizar personaje</summary>
 <div id="kit">
 <label class="wide">Personaje<select id="character"></select></label>
 <label>Modelo<select id="model"><option value="woman">Mujer</option><option value="man">Hombre</option></select></label>
@@ -252,6 +273,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 <button class="wide" id="doneKit">Listo · Volver a la carrera</button>
 </div></details>
 </div>
+<button id="showInfo">Info</button>
 <p id="intro">Sigue las boyas amarillas y cruza entre las naranjas. Gira con <strong>← →</strong> o arrastra. <strong>↑ ↓</strong> cambian el esfuerzo. Alterna <strong>A y D</strong> para nadar, mantén <strong>S</strong> para frenar y pulsa <strong>espacio</strong> para bucear. Respira con <strong>Q</strong> a la izquierda o <strong>E</strong> a la derecha, hacia el lado bajo de la ola.</p>
 <div id="table"></div>
 <button id="play" disabled>Preparando el mar…</button>
@@ -259,6 +281,11 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 <div id="best"></div>
 <footer>Simulación independiente. Sedes y distancias reales; mapas, corrientes y participantes ficticios.</footer>
 </section></main>
+<dialog id="raceInfo" aria-label="Información de la carrera">
+<form method="dialog"><button>Cerrar</button></form>
+<h2>Cómo jugar</h2>
+<p></p><p></p><p></p><footer></footer>
+</dialog>
 <aside id="chart"><div></div><b></b><span></span><div id="nearby"></div></aside>
 <div id="signal"></div>
 <nav><a href="arcade.html">Ocean Rush</a><a href="classic.html">Clásico</a><button id="sound">Sonido: sí</button><button id="pause" hidden>Pausa</button></nav>
@@ -276,7 +303,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 </div>
 <script>
 const script=document.createElement('script');
-script.src=location.protocol==='file:'?'race.js':'race.js?v=menu-ios';
+script.src=location.protocol==='file:'?'race.js':'race.js?v=sin-scroll';
 function failed(){document.querySelector('#intro').textContent='No se pudo iniciar el mar en tres dimensiones. Abre Clásico para jugar.'}
 script.onerror=failed;
 if(document.createElement('canvas').getContext('webgl2'))document.body.append(script);else failed();
