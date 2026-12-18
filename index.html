@@ -65,7 +65,8 @@ body:has(details[open]) main:not([hidden])~#chart{display:none}
 #moves{bottom:22px;right:14px;max-width:42vw;background:#032640df;border-radius:16px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #moves button{touch-action:none;font-size:12px;padding:10px 8px}
 #moves button:active,#moves button.active{background:#edff65;color:#032640}
-#moves button:disabled{opacity:.65}
+#moves button:is(:disabled,[aria-disabled=true]){opacity:.65;cursor:default}
+body.racing{touch-action:none}
 #moves output{grid-column:1/-1;text-align:center;font-size:12px;color:#91ffe7}
 @media(max-width:650px){#moves{padding:5px;right:3px;bottom:15px;max-width:39vw}#moves button{padding:7px 3px;font-size:11px}#moves output{font-size:10px}}
 #status{font-size:14px;min-height:22px}
@@ -141,7 +142,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  #moves #brake{grid-area:3/4/4/6}
  #moves #dive{grid-area:3/6/4/8}
  #moves :is(#left,#right).active,#moves :is(#left,#right):active,#controls button:active{background:#edff65;color:#032640;transform:translateY(3px);box-shadow:inset 0 -2px #dc9325}
- #moves button:disabled{opacity:.8;color:#cbd9df}
+ #moves button:is(:disabled,[aria-disabled=true]){opacity:.8;color:#cbd9df}
  .running #controls{grid-template-rows:auto 0 clamp(68px,10dvh,90px)}
  .running #vitals{display:block;align-self:end}
  progress{margin:4px 0}
@@ -336,7 +337,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 </div>
 <script>
 const script=document.createElement('script');
-script.src=location.protocol==='file:'?'race.js':'race.js?v=luna';
+script.src=location.protocol==='file:'?'race.js':'race.js?v=aire';
 function failed(){document.querySelector('#intro').textContent='No se pudo iniciar el mar en tres dimensiones. Abre Clásico para jugar.'}
 script.onerror=failed;
 if(document.createElement('canvas').getContext('webgl2'))document.body.append(script);else failed();
