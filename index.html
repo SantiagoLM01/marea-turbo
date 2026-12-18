@@ -33,10 +33,17 @@ p{font-size:14px;line-height:1.5;margin:10px 0}
 #detail,#best{color:#97e4ed;font-size:13px}
 #play{color:#02213e;background:#edff65;padding:14px 26px;font-size:17px}
 #best{margin-top:9px}
-#showInfo{display:none}
+#showInfo{min-height:44px;color:#abfff0;border:1px solid #8af7df80}
+section:has(details[open]) #showInfo,section:has(#table:not(:empty)) #showInfo{display:none}
 #raceInfo{width:min(440px,90vw);max-height:80dvh;overflow:auto;touch-action:pan-y;background:#05263b;color:white;border:1px solid #8af7df;border-radius:18px}
 #raceInfo::backdrop{background:#021830bf}
-#raceInfo form{text-align:right}
+#raceInfo form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#05263b;padding-bottom:8px}
+#raceInfo h2{margin:0;font-size:20px}
+#raceInfo dl{font-size:14px;line-height:1.4}
+#raceInfo dt{font-weight:800;color:#8af7df}
+#raceInfo dd{margin:2px 0 12px}
+#raceInfo aside{font-size:12px;color:#bed8e2}
+#raceInfo aside:empty{display:none}
 footer{margin-top:10px;font-size:11px;color:#bed8e2}
 #chart{top:66px;right:14px;width:clamp(165px,19vw,245px);background:#032438df;border-radius:18px;padding:10px;pointer-events:none;border:1px solid #adffff50;backdrop-filter:blur(12px)}
 #chart span{display:block;text-align:center;font-size:11px;margin-top:4px}
@@ -175,6 +182,13 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
    width:min(92vw,460px);padding:13px
  }
  #preview svg{max-height:clamp(44px,8dvh,68px)}
+ section:has(#table:empty) #play{
+   left:calc(50% + min(18vw,90px));width:min(54vw,270px);padding-inline:4px
+ }
+ #showInfo{
+   position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:calc(50% - min(45vw,225px));
+   width:min(34vw,170px);height:46px;padding:4px;font-size:13px
+ }
 }
 @media(pointer:coarse) and (orientation:landscape){
  main,main:has(details[open]){
@@ -241,7 +255,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
    display:grid;grid-template-columns:1fr;gap:4px;padding:6px 9px;background:#032640ed;border-radius:12px;width:min(29vw,146px)
  }
  #choices #challenge select{display:block;min-height:36px;height:36px;font-size:16px;padding:4px;margin-top:1px}
- section:has(#choices:not([hidden])):not(:has(details[open])) #showInfo{display:block;min-height:42px;padding:6px}
+ section:has(#choices:not([hidden])):not(:has(details[open])) #showInfo{display:block;min-height:42px;padding:4px;font-size:12px}
  #play{
    position:fixed;right:max(5vw,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
    padding:12px 18px;font-size:16px;min-height:46px
@@ -368,18 +382,36 @@ body.racing:not(.expanded) #status{font-weight:bold;color:#edff65}
 <button class="wide" id="doneKit">Listo · Volver a la carrera</button>
 </div></details>
 </div>
-<button id="showInfo">Info</button>
 <p id="intro">Sigue las boyas amarillas y cruza entre las naranjas. Gira con <strong>← →</strong> o arrastra. <strong>↑ ↓</strong> cambian el esfuerzo. Alterna <strong>A y D</strong> para nadar, mantén <strong>S</strong> para frenar y pulsa <strong>espacio</strong> para bucear. Respira con <strong>Q</strong> a la izquierda o <strong>E</strong> a la derecha, hacia el lado bajo de la ola.</p>
 <div id="table"></div>
+<button id="showInfo" aria-haspopup="dialog" aria-controls="raceInfo">Cómo jugar</button>
 <button id="play" disabled>Preparando el mar…</button>
 <button id="back" hidden>Elegir playa</button>
 <div id="best"></div>
 <footer>Simulación independiente. Sedes y distancias reales; mapas, corrientes y participantes ficticios.</footer>
 </section></main>
-<dialog id="raceInfo" aria-label="Información de la carrera">
-<form method="dialog"><button>Cerrar</button></form>
-<h2>Cómo jugar</h2>
-<p></p><p></p><p></p><footer></footer>
+<dialog id="raceInfo" aria-labelledby="helpTitle">
+<form method="dialog"><h2 id="helpTitle">Cómo jugar</h2><button autofocus>Cerrar</button></form>
+<p>Espera el <strong>¡YA!</strong> Sigue las boyas amarillas y pasa entre las naranjas. Chocar con una boya te desvía y te hace perder velocidad. Al salir del agua, corre hasta la cinta.</p>
+<dl>
+<dt>Izquierda y Derecha · A y D</dt>
+<dd>Alterna los lados al ritmo de tus pasos o brazadas. En el celular, toca un lado para girar un poco o mantenlo pulsado para seguir girando. También puedes arrastrar sobre el mar o usar ← y →.</dd>
+<dt>Suave · Ritmo · Ataque</dt>
+<dd>Empieza en Ritmo. Usa Suave para recuperar energía y Ataque para acelerar por poco tiempo. En teclado, sube o baja el esfuerzo con ↑ y ↓.</dd>
+<dt>Aire ← y Aire → · Q y E</dt>
+<dd>En automático, el nadador respira solo. En manual, pulsa Aire antes de agotar la barra azul. Sigue la flecha junto al porcentaje para respirar por el lado bajo de la ola. Reponer aire también devuelve algo de energía. Con la barra llena no hay beneficio extra.</dd>
+<dt>Frenar · S</dt>
+<dd>Mantén pulsado para reducir la velocidad y recuperar energía. Suelta para volver a nadar al ritmo elegido.</dd>
+<dt>Bucear · Espacio</dt>
+<dd>Pulsa para pasar bajo una ola. Necesitas aire y energía. Espera a que termine la cuenta atrás para volver a bucear.</dd>
+<dt>Datos y Ocultar</dt>
+<dd>Consulta el mapa, tu posición en amarillo y la distancia restante. Pulsa Ocultar para despejar la vista.</dd>
+<dt>Pausa · Escape</dt>
+<dd>Detén la carrera para consultar esta guía. Cierra la guía y pulsa Continuar para volver al agua.</dd>
+<dt>Sonido y ⛶</dt>
+<dd>Activa o silencia el sonido desde el menú o Datos. El botón ⛶ abre o cierra la pantalla completa si tu navegador lo permite.</dd>
+</dl>
+<aside id="courseHelp"></aside><aside id="bestHelp"></aside><footer></footer>
 </dialog>
 <aside id="chart"><div></div><b></b><span></span><div id="nearby"></div></aside>
 <div id="signal"></div>
@@ -436,7 +468,7 @@ document.addEventListener('fullscreenchange',syncScreen);
 document.addEventListener('webkitfullscreenchange',syncScreen);
 syncScreen();
 const script=document.createElement('script');
-script.src=location.protocol==='file:'?'race.js':'race.js?v=vista';
+script.src=location.protocol==='file:'?'race.js':'race.js?v=guia';
 function failed(){document.querySelector('#intro').textContent='No se pudo iniciar el mar en tres dimensiones. Abre Clásico para jugar.'}
 script.onerror=failed;
 if(document.createElement('canvas').getContext('webgl2'))document.body.append(script);else failed();
