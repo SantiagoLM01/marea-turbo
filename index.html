@@ -468,7 +468,7 @@ document.addEventListener('fullscreenchange',syncScreen);
 document.addEventListener('webkitfullscreenchange',syncScreen);
 syncScreen();
 const script=document.createElement('script');
-script.src=location.protocol==='file:'?'race.js':'race.js?v=guia';
+script.src=location.protocol==='file:'?'race.js':'race.js?v=boyas';
 function failed(){document.querySelector('#intro').textContent='No se pudo iniciar el mar en tres dimensiones. Abre Clásico para jugar.'}
 script.onerror=failed;
 if(document.createElement('canvas').getContext('webgl2'))document.body.append(script);else failed();
