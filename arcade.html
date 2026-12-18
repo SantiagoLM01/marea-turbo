@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marea Turbo · Ocean Rush</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:white;background:#08476a;font:600 16px system-ui;user-select:none;overflow:hidden;touch-action:none}
+canvas,main{position:fixed;inset:0;width:100%;height:100%}
+canvas{z-index:0}
+main{z-index:1;background:linear-gradient(90deg,#031932ef,transparent 78%);display:flex;align-items:center;padding:7vw}
+section{width:min(430px,90vw);text-shadow:0 2px 6px #02233a}
+small{color:#77ffee;font-size:13px;letter-spacing:4px}
+h1{font:italic 1000 min(10vw,17vh)/.84 system-ui;letter-spacing:-.075em;margin:.16em 0 .25em;text-shadow:0 .05em #065a80,0 .08em #04204c}
+em{color:#faff5c}
+p{line-height:1.45;margin:12px 0}
+button,a{font:bold 14px system-ui;border:none;color:white;background:#052443c9;border-radius:30px;padding:11px 16px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{filter:brightness(1.25)}
+#play{background:#faff5c;color:#042641;font:900 18px system-ui;padding:15px 32px;margin:8px 0 12px;box-shadow:0 5px #ed913b}
+nav,#stats,#flash{position:fixed;z-index:2}
+nav{right:16px;top:16px;display:flex;gap:6px}
+#stats{left:16px;top:16px;background:#042541cf;padding:12px 18px;border-radius:18px;font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:9px;margin-top:6px;accent-color:#e9ff56}
+#flash{bottom:9%;width:100%;text-align:center;pointer-events:none;font:italic 1000 clamp(20px,4vw,54px) system-ui;color:#faff5c;text-shadow:0 3px 6px #03254a}
+#best{font-size:14px;color:#83ffec}
+[hidden]{display:none!important}
+@media(max-width:700px){main{padding:5vw;background:linear-gradient(0deg,#00142dee,transparent);align-items:end}h1{font-size:15vw}#stats{font-size:13px;top:68px}p{font-size:14px}}
+@media(max-height:540px){h1{font-size:12vh}p{margin:6px 0;font-size:14px}#play{padding:10px 22px}}
+</style>
+<main><section>
+<small>MAREA TURBO / 01</small>
+<h1>OCEAN<br><em>RUSH</em></h1>
+<p id="intro">Bahía Coral · 300 metros · 4 nadadores<br>Supera a tus tres rivales al atardecer.</p>
+<p>Nadas automáticamente. Usa <b>← →</b> o arrastra para girar. Cruza los aros dorados para acelerar y esquiva las aletas de tiburón.</p>
+<button id="play" disabled>Preparando el mar…</button>
+<div id="best"></div>
+</section></main>
+<nav><a href="index.html">Costa Rica</a><a href="classic.html">Clásico</a><button id="sound">Sonido: sí</button><button id="pause" hidden>Pausa</button></nav>
+<div id="stats" hidden><span></span><progress max="300" value="0"></progress></div>
+<div id="flash"></div>
+<script>
+function fallback(){
+  document.querySelector('#intro').textContent='No se pudo iniciar el modo tridimensional. Puedes jugar en modo clásico.';
+  document.querySelector('#play').hidden=true;
+}
+if(!document.createElement('canvas').getContext('webgl2'))fallback();
+else{
+  const script=document.createElement('script');
+  script.src='race.js';script.onerror=fallback;document.body.append(script);
+}
+</script>
+</html>
