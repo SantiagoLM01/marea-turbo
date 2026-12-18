@@ -360,7 +360,7 @@ body.racing:not(.expanded) #status{font-weight:bold;color:#edff65}
 </div>
 <div class="row" id="seaOptions">
 <label>Oleaje<select id="waves"><option value=".14">Suave</option><option value=".38" selected>Moderado</option><option value=".66">Fuerte</option></select></label>
-<label>Respiración<select id="breathing"><option value="auto">Automática</option><option value="manual">Manual</option></select></label>
+<label>Respiración<select id="breathing"><option value="manual">Manual</option><option value="auto">Automática</option></select></label>
 </div>
 <details><summary><span>Elegir y </span>personalizar personaje</summary>
 <div id="kit">
@@ -399,7 +399,7 @@ body.racing:not(.expanded) #status{font-weight:bold;color:#edff65}
 <dt>Suave · Ritmo · Ataque</dt>
 <dd>Empieza en Ritmo. Usa Suave para recuperar energía y Ataque para acelerar por poco tiempo. En teclado, sube o baja el esfuerzo con ↑ y ↓.</dd>
 <dt>Aire ← y Aire → · Q y E</dt>
-<dd>En automático, el nadador respira solo. En manual, pulsa Aire antes de agotar la barra azul. Sigue la flecha junto al porcentaje para respirar por el lado bajo de la ola. Reponer aire también devuelve algo de energía. Con la barra llena no hay beneficio extra.</dd>
+<dd>En Manual, pulsa Aire antes de agotar la barra azul. Sigue la flecha junto al porcentaje para respirar por el lado bajo de la ola. Con poco aire pierdes velocidad y energía. Al llegar a cero no avanzas hasta respirar. En Automática, el nadador respira solo. Reponer aire también devuelve algo de energía.</dd>
 <dt>Frenar · S</dt>
 <dd>Mantén pulsado para reducir la velocidad y recuperar energía. Suelta para volver a nadar al ritmo elegido.</dd>
 <dt>Bucear · Espacio</dt>
@@ -468,7 +468,7 @@ document.addEventListener('fullscreenchange',syncScreen);
 document.addEventListener('webkitfullscreenchange',syncScreen);
 syncScreen();
 const script=document.createElement('script');
-script.src=location.protocol==='file:'?'race.js':'race.js?v=boyas';
+script.src=location.protocol==='file:'?'race.js':'race.js?v=respirar';
 function failed(){document.querySelector('#intro').textContent='No se pudo iniciar el mar en tres dimensiones. Abre Clásico para jugar.'}
 script.onerror=failed;
 if(document.createElement('canvas').getContext('webgl2'))document.body.append(script);else failed();
