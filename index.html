@@ -36,6 +36,13 @@ footer{margin-top:10px;font-size:11px;color:#bed8e2}
 summary{cursor:pointer;color:#edff65;font-weight:800}
 #kit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 #kit select{padding:8px}
+#kit .wide{grid-column:1/-1}
+#kit label{min-width:0}
+#kit h2{margin:5px 0 0;font-size:15px;color:#edff65}
+#kit small{letter-spacing:0;text-transform:none;font-weight:500;font-size:12px}
+main:has(details[open]) section{max-height:calc(100dvh - 95px);overflow:auto;touch-action:pan-y}
+main:has(details[open]) #choices>:not(details),main:has(details[open]) section> :is(h1,#intro,#best,footer){display:none}
+main:has(details[open]) #play{display:none}
 body:has(details[open]) main:not([hidden])~#chart{display:none}
 #signal{position:fixed;top:19%;left:50%;transform:translateX(-50%);z-index:2;font:italic 1000 clamp(40px,7vw,96px) system-ui;color:#edff65;text-shadow:0 4px 10px #04334e;pointer-events:none}
 #chart,#guide,#hud{box-shadow:0 8px 28px #021b3944}
@@ -72,7 +79,7 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  #guide button{font-size:11px;padding:8px}
  #hud{top:63px;left:5px;max-width:64vw;font-size:12px;padding:9px}
  main:has(details[open]){padding-top:38vh;background:linear-gradient(0deg,#021830,transparent)}
- main:has(details[open]) section{max-height:58vh;overflow:auto}
+ main:has(details[open]) section{max-height:56dvh;overflow:auto}
  .row{grid-template-columns:1fr}
  nav a,nav button{font-size:12px;padding:9px}
 }
@@ -88,6 +95,8 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
  nav{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right))}
  main{padding:max(56px,calc(env(safe-area-inset-top) + 48px)) max(10px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overscroll-behavior:contain}
  main:not([hidden])~#chart{display:none}
+ main:has(details[open]){padding-top:38dvh;background:linear-gradient(0deg,#021830,transparent)}
+ main:has(details[open]) section{max-height:56dvh}
  .row{grid-template-columns:1fr 1fr}
  select{font-size:16px;padding:9px 5px;min-height:42px}
  label{min-width:0;letter-spacing:1px}
@@ -133,14 +142,24 @@ progress{display:block;width:100%;height:10px;accent-color:#83ffee;margin:6px 0}
 <label>Oleaje<select id="waves"><option value=".14">Suave</option><option value=".38" selected>Moderado</option><option value=".66">Fuerte</option></select></label>
 <label>Respiración<select id="breathing"><option value="auto">Automática</option><option value="manual">Manual</option></select></label>
 </div>
-<details><summary>Personalizar nadador</summary>
+<details><summary>Elegir y personalizar personaje</summary>
 <div id="kit">
+<label class="wide">Personaje<select id="character"></select></label>
+<label>Modelo<select id="model"><option value="woman">Mujer</option><option value="man">Hombre</option></select></label>
+<label>Edad<select id="age"></select></label>
+<label>Estatura<select id="height"></select></label>
+<label>Complexión<select id="build"><option value="slim">Delgada</option><option value="sport">Atlética</option><option value="broad">Robusta</option></select></label>
+<label>Tono de piel<select id="skin"></select></label>
+<label>Estilo<select id="hair"><option value="short">Corto</option><option value="bun">Moño</option><option value="braid">Trenza</option><option value="beard">Barba</option><option value="cap">Solo gorro</option></select></label>
+<small class="wide">La apariencia no cambia la velocidad ni la resistencia.</small>
+<h2 class="wide">Equipamiento</h2>
 <label>Traje<select id="style"><option value="short">Competición</option><option value="full">Neopreno</option><option value="brief">Bañador</option></select></label>
 <label>Color del traje<select id="suit"></select></label>
 <label>Gorro<select id="cap"></select></label>
 <label>Lentes<select id="lens"></select></label>
 <label>Boya personal<select id="float"></select></label>
 <label>Diseño<select id="pattern"><option value="stripe">Franjas</option><option value="solid">Liso</option><option value="cross">Diagonal</option></select></label>
+<button class="wide" id="doneKit">Listo · Volver a la carrera</button>
 </div></details>
 </div>
 <p id="intro">Sigue las boyas amarillas y cruza entre las naranjas. Gira con <strong>← →</strong> o arrastra. <strong>↑ ↓</strong> cambian el esfuerzo. Alterna <strong>A y D</strong> para nadar, mantén <strong>S</strong> para frenar y pulsa <strong>espacio</strong> para bucear. Respira con <strong>Q</strong> a la izquierda o <strong>E</strong> a la derecha, hacia el lado bajo de la ola.</p>
